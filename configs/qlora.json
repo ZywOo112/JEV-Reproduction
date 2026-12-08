@@ -1,0 +1,55 @@
+{
+  "schema": "jev-qlora-v1",
+  "backbone": {
+    "repository": "Qwen/Qwen3.5-9B",
+    "local_candidate_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "config_sha256": "d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05",
+    "model_index_sha256": "26d3539b516be613f39563617cb9d33b3f83d401298125be392c80cefb8f7fe5",
+    "tokenizer_sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+    "freeze_base": true,
+    "use_cache": false,
+    "gradient_checkpointing_use_reentrant": false
+  },
+  "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "bfloat16"
+  },
+  "lora": {
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "bias": "none",
+    "target_modules": ["in_proj_qkv", "in_proj_z", "out_proj", "q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+  },
+  "decision_head": {
+    "hidden_size": 4096,
+    "num_slots": 24,
+    "dtype": "float32",
+    "slot_ranges": {"noul": [0, 2], "score": [2, 8], "choice": [8, 24]},
+    "verbalizers": ["false", "true", "0", "1", "2", "3", "4", "5", "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P"],
+    "verbalizer_ids": [3721, 1802, 15, 16, 17, 18, 19, 20, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47],
+    "initialization": "original_lm_head_rows_and_zero_bias",
+    "prompt_protocol": "jev-text-v1",
+    "reference_prompt_protocol": "bare-v1",
+    "softcap": null
+  },
+  "objective": {
+    "mode": "hard",
+    "teacher": "kl_teacher_to_student",
+    "hard_label": "cross_entropy",
+    "programmatic_distribution": "cross_entropy",
+    "score_auxiliary": "rps",
+    "rps_weight": 0.5
+  },
+  "dataset": {
+    "schema": "jev-typed-decision-v1",
+    "source_revision": "341d9338462da1cf56ba57519fb0f3f5258b825f",
+    "audit_sha256": "755daad9dd2bc717954e575b7abf57d40094cc2ab1cb1c7b5b782cf5511e1c96"
+  },
+  "reference": {
+    "repository": "autotrust/AutoTrust-Decider-Mini-9B",
+    "revision": "7ac669b8fb476ba926491e3d1c39f9330d68dbed"
+  }
+}

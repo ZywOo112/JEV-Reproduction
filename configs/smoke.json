@@ -1,0 +1,18 @@
+{
+  "profile": "smoke",
+  "seed": 42,
+  "epochs": 1,
+  "max_steps": 20,
+  "micro_batch_size": 1,
+  "gradient_accumulation_steps": 4,
+  "eval_micro_batch_size": 2,
+  "max_length": 2048,
+  "lora_lr": 0.0001,
+  "head_lr": 0.0002,
+  "warmup_ratio": 0.05,
+  "weight_decay": 0.01,
+  "max_grad_norm": 1.0,
+  "save_every_steps": 20,
+  "train_per_kind": 32,
+  "validation_per_kind": 6
+}

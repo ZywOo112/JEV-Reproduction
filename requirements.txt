@@ -1,0 +1,9 @@
+# Install the CUDA 13.0 Torch build suitable for the target cluster.
+torch==2.13.0
+transformers==5.7.0
+peft==0.18.1
+bitsandbytes==0.49.2
+accelerate==1.11.0
+safetensors==0.8.0
+tokenizers==0.22.2
+pyarrow==25.0.0
